@@ -11,3 +11,7 @@ csf_za/public/node_modules
 
 # Package management is managed by bench
 yarn.lock
+
+# Claude
+CLAUDE.md
+specs/
