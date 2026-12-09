@@ -90,9 +90,7 @@ class ValueaddedTaxReturn(Document):
 		)
 
 		# Calculate field 6
-		self.acc_exceed_28_days_total = (
-			self.acc_exceed_28_days * float(self.acc_exceed_28_days_percent) / 100
-		)
+		self.acc_exceed_28_days_total = self.acc_exceed_28_days * float(self.acc_exceed_28_days_percent) / 100
 
 		# Calculate field 8
 		self.acc_total_excl = self.acc_exceed_28_days_total + self.acc_not_exceed_28_days
@@ -188,9 +186,7 @@ class ValueaddedTaxReturn(Document):
 		"""
 		Block submit while any active transaction is unclassified
 		"""
-		unclassified = [
-			row for row in self.gl_entries if not row.classification and not row.is_cancelled
-		]
+		unclassified = [row for row in self.gl_entries if not row.classification and not row.is_cancelled]
 		if len(unclassified) > 0:
 			frappe.throw(
 				_("Please classify the {0} remaining unclassified transactions before submitting").format(
@@ -473,7 +469,8 @@ class ValueaddedTaxReturn(Document):
 							field
 							for field in taxes_and_charges_map
 							if field["reference_doctype"] == voucher.voucher_type
-							and vat_return_settings.get(field["field_name"]) == voucher.taxes_and_charges_template
+							and vat_return_settings.get(field["field_name"])
+							== voucher.taxes_and_charges_template
 						),
 						None,
 					)
@@ -650,9 +647,7 @@ class ValueaddedTaxReturn(Document):
 					if je not in other_tax_jea_rows and je is not this_tax_jea
 				]
 
-				voucher.classification_debugging += (
-					f"\n🚀 this_tax_jea idx = {this_tax_jea.journal_entry_account_idx if this_tax_jea else 'None'}"
-				)
+				voucher.classification_debugging += f"\n🚀 this_tax_jea idx = {this_tax_jea.journal_entry_account_idx if this_tax_jea else 'None'}"
 				voucher.classification_debugging += (
 					f"\n🚀 other_tax_jea rows = {[je.journal_entry_account_idx for je in other_tax_jea_rows]}"
 				)
@@ -709,23 +704,27 @@ class ValueaddedTaxReturn(Document):
 						preceding = [
 							je
 							for je in non_tax_sorted
-							if (je.journal_entry_account_idx or 0) < this_idx and je.journal_entry_account_debit != 0
+							if (je.journal_entry_account_idx or 0) < this_idx
+							and je.journal_entry_account_debit != 0
 						]
 						following = [
 							je
 							for je in non_tax_sorted
-							if (je.journal_entry_account_idx or 0) > this_idx and je.journal_entry_account_debit != 0
+							if (je.journal_entry_account_idx or 0) > this_idx
+							and je.journal_entry_account_debit != 0
 						]
 					else:
 						preceding = [
 							je
 							for je in non_tax_sorted
-							if (je.journal_entry_account_idx or 0) < this_idx and je.journal_entry_account_credit != 0
+							if (je.journal_entry_account_idx or 0) < this_idx
+							and je.journal_entry_account_credit != 0
 						]
 						following = [
 							je
 							for je in non_tax_sorted
-							if (je.journal_entry_account_idx or 0) > this_idx and je.journal_entry_account_credit != 0
+							if (je.journal_entry_account_idx or 0) > this_idx
+							and je.journal_entry_account_credit != 0
 						]
 					adjacent = (preceding[-1] if preceding else None) or (following[0] if following else None)
 					if adjacent:
@@ -776,7 +775,8 @@ class ValueaddedTaxReturn(Document):
 							"custom_vat_return_debit_classification",
 						)
 						voucher.incl_tax_amount = (
-							incl_tax_leg.journal_entry_account_credit or incl_tax_leg.journal_entry_account_debit
+							incl_tax_leg.journal_entry_account_credit
+							or incl_tax_leg.journal_entry_account_debit
 						)
 						voucher.classification_debugging += (
 							f"\n🚀 [strategy 3] excl_tax_leg = '{excl_tax_leg.journal_entry_account}'"
@@ -790,7 +790,8 @@ class ValueaddedTaxReturn(Document):
 							"custom_vat_return_credit_classification",
 						)
 						voucher.incl_tax_amount = (
-							incl_tax_leg.journal_entry_account_credit or incl_tax_leg.journal_entry_account_debit
+							incl_tax_leg.journal_entry_account_credit
+							or incl_tax_leg.journal_entry_account_debit
 						)
 						voucher.classification_debugging += (
 							f"\n🚀 [strategy 3] excl_tax_leg = '{excl_tax_leg.journal_entry_account}'"

@@ -41,9 +41,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		self.customer = "_Test Customer"
 
 		# Create accounts
-		self.vat_account = create_account(
-			"VAT Test", "Tax Assets - _TC", self.company, account_type="Tax"
-		)
+		self.vat_account = create_account("VAT Test", "Tax Assets - _TC", self.company, account_type="Tax")
 		self.bad_debts_account = create_account(
 			"Bad Debts Test", "Direct Expenses - _TC", self.company, account_type="Expense Account"
 		)
@@ -154,9 +152,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 	@patch(
 		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.frappe.get_cached_doc"
 	)
-	@patch(
-		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.transform_gl_entries"
-	)
+	@patch("csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.transform_gl_entries")
 	@patch(
 		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.frappe.get_cached_value"
 	)
@@ -345,9 +341,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		self.assertEqual(results[0].incl_tax_amount, 115)
 
 		# PI-001: Purchase Invoice with no VAT Template
-		self.assertEqual(
-			results[1].classification, None
-		)  # Assuming no classification for missing template
+		self.assertEqual(results[1].classification, None)  # Assuming no classification for missing template
 		self.assertEqual(results[1].tax_amount, 15)
 		self.assertEqual(results[1].incl_tax_amount, 115)
 
@@ -379,9 +373,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 	@patch(
 		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.frappe.get_cached_doc"
 	)
-	@patch(
-		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.transform_gl_entries"
-	)
+	@patch("csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.transform_gl_entries")
 	@patch(
 		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.frappe.get_cached_value"
 	)
@@ -439,9 +431,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 	@patch(
 		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.frappe.get_cached_doc"
 	)
-	@patch(
-		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.transform_gl_entries"
-	)
+	@patch("csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.transform_gl_entries")
 	@patch(
 		"csf_za.tax_compliance.doctype.value_added_tax_return.value_added_tax_return.frappe.get_cached_value"
 	)
@@ -622,9 +612,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		)
 		expense_account_2.save()
 
-		bank_account = create_account(
-			"Bank Test", "Current Assets - _TC", self.company, account_type="Bank"
-		)
+		bank_account = create_account("Bank Test", "Current Assets - _TC", self.company, account_type="Bank")
 
 		je = frappe.get_doc(
 			{
@@ -681,9 +669,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		)
 		expense_account_2.save()
 
-		bank_account = create_account(
-			"Bank Test", "Current Assets - _TC", self.company, account_type="Bank"
-		)
+		bank_account = create_account("Bank Test", "Current Assets - _TC", self.company, account_type="Bank")
 
 		je = frappe.get_doc(
 			{
@@ -740,9 +726,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		)
 		expense_account_2.save()
 
-		bank_account = create_account(
-			"Bank Test", "Current Assets - _TC", self.company, account_type="Bank"
-		)
+		bank_account = create_account("Bank Test", "Current Assets - _TC", self.company, account_type="Bank")
 
 		je = frappe.get_doc(
 			{
@@ -783,9 +767,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		rows_by_tax = {row.tax_amount: row for row in vat_return.gl_entries}
 
 		row_30 = rows_by_tax[30]
-		self.assertEqual(
-			row_30.classification, "Input - C Other goods supplied to you (excl capital goods)"
-		)
+		self.assertEqual(row_30.classification, "Input - C Other goods supplied to you (excl capital goods)")
 		self.assertEqual(row_30.incl_tax_amount, 230)
 
 		row_15 = rows_by_tax[15]
@@ -797,9 +779,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		self.assertEqual(vat_return.total_input_tax, 45)
 
 	def test_journal_entry_exempt_no_vat_leg(self):
-		interest_account = create_account(
-			"Interest Received Test", "Indirect Income - _TC", self.company
-		)
+		interest_account = create_account("Interest Received Test", "Indirect Income - _TC", self.company)
 		interest_account.custom_vat_return_credit_classification = "Output - E Exempt"
 		interest_account.save()
 
@@ -899,9 +879,7 @@ class TestValueaddedTaxReturn(FrappeTestCase):
 		)
 		expense_account.save()
 
-		bank_account = create_account(
-			"Bank Same", "Current Assets - _TC", self.company, account_type="Bank"
-		)
+		bank_account = create_account("Bank Same", "Current Assets - _TC", self.company, account_type="Bank")
 
 		je = frappe.get_doc(
 			{

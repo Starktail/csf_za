@@ -20,9 +20,7 @@ class TestCustomBankStatementImport(FrappeTestCase):
 		create_bank_account()
 
 	def test_modify_uploaded_bank_statement_function_runs_on_validate(self):
-		bank_statement_import = make_bank_statement_import_test_record(
-			do_not_save=True, do_not_submit=True
-		)
+		bank_statement_import = make_bank_statement_import_test_record(do_not_save=True, do_not_submit=True)
 		bank_statement_import.modify_uploaded_bank_statement = MagicMock()
 		bank_statement_import.save()
 		assert bank_statement_import.modify_uploaded_bank_statement.called
@@ -101,9 +99,7 @@ def make_bank_statement_import_test_record(**args):
 	bank_statement_import.company = args.company or get_default_company()
 	bank_statement_import.bank = args.bank or default_bank
 	# v16 validates this link strictly; Bank Account is named "<account_name> - <bank>"
-	bank_statement_import.bank_account = (
-		args.bank_account or f"{default_bank_account} - {default_bank}"
-	)
+	bank_statement_import.bank_account = args.bank_account or f"{default_bank_account} - {default_bank}"
 
 	if not args.do_not_save:
 		bank_statement_import.insert()

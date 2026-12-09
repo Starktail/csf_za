@@ -39,16 +39,12 @@ class LateEntryCheck:
 		"""
 		name, creation = self.vat_return.amended_from, self.vat_return.creation
 		while name:
-			name, creation = frappe.db.get_value(
-				"Value-added Tax Return", name, ["amended_from", "creation"]
-			)
+			name, creation = frappe.db.get_value("Value-added Tax Return", name, ["amended_from", "creation"])
 		return creation
 
 	@property
 	def captured_vouchers(self):
-		return {
-			(row.voucher_type, row.voucher_no) for row in self.vat_return.gl_entries if row.voucher_no
-		}
+		return {(row.voucher_type, row.voucher_no) for row in self.vat_return.gl_entries if row.voucher_no}
 
 	@cached_property
 	def late_vouchers(self):
@@ -117,9 +113,7 @@ class LateEntryCheck:
 		vouchers = list(self.late_vouchers.values())
 
 		# nosemgrep
-		return frappe.render_template(
-			self.TEMPLATE, {"vouchers": vouchers[:limit], "total": len(vouchers)}
-		)
+		return frappe.render_template(self.TEMPLATE, {"vouchers": vouchers[:limit], "total": len(vouchers)})
 
 	def record(self):
 		"""
@@ -128,7 +122,5 @@ class LateEntryCheck:
 		if not (self.can_run and self.late_vouchers):
 			return
 
-		message = _(
-			"submitted with {0} transactions posted into its period after the return was created:"
-		)
+		message = _("submitted with {0} transactions posted into its period after the return was created:")
 		self.vat_return.add_comment("Info", message.format(len(self.late_vouchers)) + self.render_html())

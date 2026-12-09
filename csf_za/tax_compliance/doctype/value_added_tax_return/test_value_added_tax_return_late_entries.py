@@ -195,9 +195,7 @@ class TestValueaddedTaxReturnLateEntries(ValueAddedTaxReturnFixtures, FrappeTest
 		vat_return = self.create_return(CURRENT_PERIOD)
 		captured = self.create_journal_entry(IN_PERIOD)
 		self.populate(vat_return)
-		late_entries = [
-			self.create_journal_entry(IN_PERIOD) for _index in range(LateEntryCheck.LIST_LIMIT)
-		]
+		late_entries = [self.create_journal_entry(IN_PERIOD) for _index in range(LateEntryCheck.LIST_LIMIT)]
 		two_legs = self.create_journal_entry(IN_PERIOD, vat_lines=2)
 
 		voucher_numbers = [row.voucher_no for row in vat_return.get_late_gl_entries()]

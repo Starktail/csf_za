@@ -48,9 +48,7 @@ class ValueAddedTaxReturnFixtures:
 		self.setup_settings()
 
 	def create_accounts(self):
-		self.vat_account = create_account(
-			"VAT Test", "Tax Assets - _TC", self.company, account_type="Tax"
-		)
+		self.vat_account = create_account("VAT Test", "Tax Assets - _TC", self.company, account_type="Tax")
 		self.bank_account = create_account(
 			"Bank Test", "Current Assets - _TC", self.company, account_type="Bank"
 		)
@@ -93,9 +91,7 @@ class ValueAddedTaxReturnFixtures:
 		for _line in range(vat_lines):
 			accounts.append({"account": self.expense_account.name, "debit_in_account_currency": 100})
 			accounts.append({"account": self.vat_account.name, "debit_in_account_currency": 15})
-		accounts.append(
-			{"account": self.bank_account.name, "credit_in_account_currency": 115 * vat_lines}
-		)
+		accounts.append({"account": self.bank_account.name, "credit_in_account_currency": 115 * vat_lines})
 
 		journal_entry = frappe.get_doc(
 			{
