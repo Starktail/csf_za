@@ -9,8 +9,8 @@ def before_tests():
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
 
 	print("Running before_tests")
-	if not frappe.db.a_row_exists("Company"):
 
+	if not frappe.db.a_row_exists("Company"):
 		print("Running setup_complete because company does not exist")
 		current_year = now_datetime().year
 		setup_complete(
@@ -31,6 +31,15 @@ def before_tests():
 				"chart_of_accounts": "Standard",
 			}
 		)
-
 	enable_all_roles_and_domains()
+	match_erpnext_test_price_lists()
 	frappe.db.commit()  # nosemgrep
+
+
+def match_erpnext_test_price_lists():
+	"""
+	v16: ERPNext creates its test records when erpnext.tests.utils is imported, and expects the
+	standard price lists in INR. With the ZAR ones from setup_complete it fails on a duplicate name.
+	"""
+	for price_list in ("Standard Buying", "Standard Selling"):
+		frappe.db.set_value("Price List", price_list, "currency", "INR")

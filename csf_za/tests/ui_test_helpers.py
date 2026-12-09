@@ -6,7 +6,7 @@ from frappe.utils import add_to_date, now
 from csf_za.overrides.accounts.test_bank_statement_import import create_bank_account
 
 
-@whitelist_for_tests
+@whitelist_for_tests()
 def setup_data_for_bank_reconciliation_tool_customisation_tests(
 	expense_account_name,
 	custom_tax_account,
@@ -44,7 +44,7 @@ def setup_data_for_bank_reconciliation_tool_customisation_tests(
 	bank_transaction.submit()
 
 
-@whitelist_for_tests
+@whitelist_for_tests()
 def setup_data_for_payment_entry_customisation_tests(mode_of_payment_name, account_name):
 	"""
 	Prepares data for testing customisations on Payment Entry
@@ -76,7 +76,7 @@ def setup_data_for_payment_entry_customisation_tests(mode_of_payment_name, accou
 
 def create_gl_account_for_bank(account_name):
 	try:
-		gl_account = frappe.get_doc(
+		frappe.get_doc(
 			{
 				"doctype": "Account",
 				"company": get_default_company(),
